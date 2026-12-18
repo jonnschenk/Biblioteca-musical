@@ -27,6 +27,10 @@ jobs:
 
       - run: npm run build
 
+      # GitHub Pages no conoce las rutas de React Router: si alguien entra directo a
+      # /song/123 sirve 404.html, que es la misma app y el router resuelve la ruta.
+      - run: cp dist/index.html dist/404.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
