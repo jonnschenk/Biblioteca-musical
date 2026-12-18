@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Route, Routes } from 'react-router';
 import Header from './components/Header/Header.jsx';
 import Home from './pages/Home/Home.jsx';
+import SongDetail from './pages/SongDetail/SongDetail.jsx';
 import './App.css';
 
 function App() {
@@ -42,6 +43,7 @@ function App() {
               />
             }
           />
+          <Route path="/song/:id" element={<SongDetail />} />
         </Routes>
       </main>
     </div>
