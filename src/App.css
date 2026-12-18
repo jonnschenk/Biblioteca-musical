@@ -6,15 +6,5 @@
 }
 
 .app__content {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 24px;
-  align-items: start;
   text-align: left;
-}
-
-@media (max-width: 860px) {
-  .app__content {
-    grid-template-columns: 1fr;
-  }
 }

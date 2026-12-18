@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
+import { Route, Routes } from 'react-router';
 import Header from './components/Header/Header.jsx';
-import SearchResults from './components/SearchResults/SearchResults.jsx';
-import Library from './components/Library/Library.jsx';
-import { mockSongs } from './data/songs.js';
+import Home from './pages/Home/Home.jsx';
 import './App.css';
 
 function App() {
-  const [searchResults] = useState(mockSongs);
+  // Estado principal: término de búsqueda y biblioteca.
+  // Viven en App para conservarse al navegar entre páginas.
+  const [searchTerm, setSearchTerm] = useState('');
   const [library, setLibrary] = useState([]);
 
   useEffect(() => {
@@ -29,12 +30,19 @@ function App() {
       <Header title="Biblioteca musical" subtitle="Tu música favorita en un solo lugar" />
 
       <main className="app__content">
-        <SearchResults
-          songs={searchResults}
-          library={library}
-          onAddSong={handleAddSong}
-        />
-        <Library songs={library} />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                searchTerm={searchTerm}
+                onSearch={setSearchTerm}
+                library={library}
+                onAddSong={handleAddSong}
+              />
+            }
+          />
+        </Routes>
       </main>
     </div>
   );
